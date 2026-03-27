@@ -31,7 +31,7 @@ pipeline {
                             docker rm -f candyspark-app
                         fi
                     '''
-                    sh "docker run -d -p 8085:80 --name candyspark-app ${IMAGE_FULL}"
+                    sh "docker run -d -p 8086:80 --name candyspark-app ${IMAGE_FULL}"
                 }
             }
         }
@@ -39,7 +39,7 @@ pipeline {
 
     post {
         success {
-            echo "✅ Application is running at http://<jenkins-host>:8085"
+            echo "✅ Application is running at http://<jenkins-host>:8086"
         }
         failure {
             echo "❌ Pipeline failed!"
